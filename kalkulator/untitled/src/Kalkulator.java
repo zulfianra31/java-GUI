@@ -90,29 +90,75 @@ public class Kalkulator {
             layar.setText(layar.getText() + " + ");
         });
 
-        tombolsamadengan.addActionListener(e -> {
-            String[] bagian = layar.getText().split("\\+");
-
-            int angkaPertama = Integer.parseInt(bagian[0].trim());
-            int angkaKedua = Integer.parseInt(bagian[1].trim());
-
-            int hasil = angkaPertama + angkaKedua;
-            layar.setText(String.valueOf(hasil));
-        });
-
         tombolkurang.addActionListener(e -> {
             layar.setText(layar.getText() + " - ");
         });
 
-        tombolsamadengan.addActionListener(e -> {
-            String[] bagian = layar.getText().split("-");
-
-            int angkaPertama = Integer.parseInt(bagian[0].trim());
-            int angkaKedua = Integer.parseInt(bagian[1].trim());
-
-            int hasil = angkaPertama - angkaKedua;
-            layar.setText(String.valueOf(hasil));
+        tombolkali.addActionListener(e -> {
+            //mengambil text yang ada di layar kemudian menambahkan tanda perkalian
+            layar.setText(layar.getText() + " x ");
         });
+
+        tombolsamadengan.addActionListener(e -> {
+
+            // Mengambil seluruh teks yang ada di layar kalkulator
+            String ekspresi = layar.getText();
+
+            // Memeriksa apakah ekspresi mengandung tanda tambah (+)
+            if (ekspresi.contains("+")) {
+
+                // Memisahkan angka berdasarkan tanda tambah
+                String[] bagian = ekspresi.split("\\+");
+
+                // Mengubah teks angka pertama menjadi tipe data int
+                int angkaPertama = Integer.parseInt(bagian[0].trim());
+
+                // Mengubah teks angka kedua menjadi tipe data int
+                int angkaKedua = Integer.parseInt(bagian[1].trim());
+
+                // Melakukan operasi penjumlahan
+                int hasil = angkaPertama + angkaKedua;
+
+                // Menampilkan hasil penjumlahan ke layar
+                layar.setText(String.valueOf(hasil));
+
+                // Jika tidak ada tanda tambah, periksa tanda kurang (-)
+            } else if (ekspresi.contains("-")) {
+
+                // Memisahkan angka berdasarkan tanda kurang
+                String[] bagian = ekspresi.split("-");
+
+                // Mengubah teks angka pertama menjadi tipe data int
+                int angkaPertama = Integer.parseInt(bagian[0].trim());
+
+                // Mengubah teks angka kedua menjadi tipe data int
+                int angkaKedua = Integer.parseInt(bagian[1].trim());
+
+                // Melakukan operasi pengurangan
+                int hasil = angkaPertama - angkaKedua;
+
+                // Menampilkan hasil pengurangan ke layar
+                layar.setText(String.valueOf(hasil));
+            }
+            else if (ekspresi.contains("x")) {
+
+                // Memisahkan angka berdasarkan tanda x
+                String[] bagian = ekspresi.split("x");
+
+                // Mengambil angka pertama dan mengubahnya menjadi int
+                int angkaPertama = Integer.parseInt(bagian[0].trim());
+
+                // Mengambil angka kedua dan mengubahnya menjadi int
+                int angkaKedua = Integer.parseInt(bagian[1].trim());
+
+                // Mengalikan kedua angka
+                int hasil = angkaPertama * angkaKedua;
+
+                // Menampilkan hasil perkalian ke layar
+                layar.setText(String.valueOf(hasil));
+            }
+        });
+
 
         jendela.setSize(400,500);
 
