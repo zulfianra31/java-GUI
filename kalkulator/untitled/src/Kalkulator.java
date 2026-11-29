@@ -99,6 +99,10 @@ public class Kalkulator {
             layar.setText(layar.getText() + " x ");
         });
 
+        tombolbagi.addActionListener(e -> {
+            layar.setText(layar.getText() + " : ");
+        });
+
         tombolsamadengan.addActionListener(e -> {
 
             // Mengambil seluruh teks yang ada di layar kalkulator
@@ -156,6 +160,23 @@ public class Kalkulator {
 
                 // Menampilkan hasil perkalian ke layar
                 layar.setText(String.valueOf(hasil));
+            } else if (ekspresi.contains(":")) {
+
+                // Memisahkan angka berdasarkan tanda :
+                String[] bagian = ekspresi.split(":");
+
+                // Mengambil angka pertama dan mengubahnya menjadi int
+                int angkaPertama = Integer.parseInt(bagian[0].trim());
+
+                // Mengambil angka kedua dan mengubahnya menjadi int
+                int angkaKedua = Integer.parseInt(bagian[1].trim());
+
+                // Membagikan kedua angka
+                int hasil = angkaPertama / angkaKedua ;
+
+                // Menampilkan hasil perkalian ke layar
+                layar.setText(String.valueOf(hasil));
+
             }
         });
 
