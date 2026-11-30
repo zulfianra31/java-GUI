@@ -17,7 +17,7 @@ public class Kalkulator {
         // Membuat 4 baris dan 4 kolom
         // Memberikan jarak horizontal 5 piksel
         // Memberikan jarak vertikal 5 piksel
-        GridLayout layout = new GridLayout(4, 4, 5, 5);
+        GridLayout layout = new GridLayout(5, 4, 5, 5);
 
         jendela.setTitle("Kalkulator Java");
         JTextField layar = new JTextField();
@@ -48,6 +48,8 @@ public class Kalkulator {
         JButton tombolbagi = new JButton(":");
         JButton tombolsamadengan = new JButton("=");
         JButton tombolClear = new JButton("C");
+        // Membuat tombol titik untuk angka desimal
+        JButton tomboldesimal = new JButton(".");
 
         // Membuat tombol untuk menghapus satu karakter terakhir
         JButton tombolbackspace = new JButton("⌫");
@@ -66,6 +68,7 @@ public class Kalkulator {
         tombol8.setFont(fontTombol);
         tombol9.setFont(fontTombol);
         tombol0.setFont(fontTombol);
+        meja.add(tombolbackspace);
 
         // Mengatur ukuran tulisan tombol operator
         tomboltambah.setFont(fontTombol);
@@ -76,6 +79,9 @@ public class Kalkulator {
         // Mengatur ukuran tulisan tombol hasil dan clear
         tombolsamadengan.setFont(fontTombol);
         tombolClear.setFont(fontTombol);
+
+        // Mengatur ukuran tulisan tombol desimal
+        tomboldesimal.setFont(fontTombol);
 
         // Mengatur warna tombol angka menjadi biru muda
         tombol1.setBackground(new Color(220, 235, 250));
@@ -99,6 +105,9 @@ public class Kalkulator {
         tombolsamadengan.setBackground(new Color(120, 170, 220));
         tombolClear.setBackground(new Color(230, 150, 150));
 
+        // Mengatur warna tombol desimal
+        tomboldesimal.setBackground(new Color(220, 235, 250));
+
         jendela.setLayout(new BorderLayout());
 
         jendela.add(layar,BorderLayout.NORTH);
@@ -110,23 +119,33 @@ public class Kalkulator {
                 javax.swing.BorderFactory.createEmptyBorder(5, 5, 5, 5)
         );
 
-        meja.add(tombol1);
-        meja.add(tombol2);
-        meja.add(tombol3);
+        // Baris pertama: tombol fungsi dan operator
         meja.add(tombolClear);
-        meja.add(tombol4);
-        meja.add(tombol5);
-        meja.add(tombol6);
-        meja.add(tomboltambah);
+        meja.add(tombolbagi);
+        meja.add(tombolkali);
+        meja.add(tombolbackspace);
+
+        // Baris kedua
         meja.add(tombol7);
         meja.add(tombol8);
         meja.add(tombol9);
         meja.add(tombolkurang);
-        meja.add(tombolbagi);
-        meja.add(tombol0);
-        meja.add(tombolkali);
+
+        // Baris ketiga
+        meja.add(tombol4);
+        meja.add(tombol5);
+        meja.add(tombol6);
+        meja.add(tomboltambah);
+
+        // Baris keempat
+        meja.add(tombol1);
+        meja.add(tombol2);
+        meja.add(tombol3);
         meja.add(tombolsamadengan);
 
+        // Baris kelima
+        meja.add(tombol0);
+        meja.add(tomboldesimal);
 
 
         tombol1.addActionListener(e ->{
@@ -255,6 +274,19 @@ public class Kalkulator {
 
                 // Menampilkan hasil perkalian ke layar
                 layar.setText(String.valueOf(hasil));
+
+            }
+        });
+        tombolbackspace.addActionListener(e -> {
+
+            // Mengambil teks yang sedang ditampilkan di layar
+            String teks = layar.getText();
+
+            // Memeriksa apakah layar tidak kosong
+            if (!teks.isEmpty()) {
+
+                // Menghapus satu karakter paling belakang
+                layar.setText(teks.substring(0, teks.length() - 1));
 
             }
         });
