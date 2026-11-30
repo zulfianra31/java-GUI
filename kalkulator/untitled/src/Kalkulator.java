@@ -6,14 +6,30 @@ import java.awt.GridLayout;
 import java.awt.event.ActionListener;
 import javax.swing.JTextField;
 import java.awt.BorderLayout;
+import java.awt.Font;
+import java.awt.Color;
 
 public class Kalkulator {
     public static void main(String[] args){
         JFrame jendela = new JFrame();
         JPanel meja = new JPanel();
-        GridLayout layout = new GridLayout(4,4);
+
+        // Membuat 4 baris dan 4 kolom
+        // Memberikan jarak horizontal 5 piksel
+        // Memberikan jarak vertikal 5 piksel
+        GridLayout layout = new GridLayout(4, 4, 5, 5);
+
         jendela.setTitle("Kalkulator Java");
         JTextField layar = new JTextField();
+
+        // Mengatur posisi teks agar rata kanan
+        layar.setHorizontalAlignment(JTextField.RIGHT);
+
+        // Mengatur jenis dan ukuran tulisan pada layar
+        layar.setFont(new Font("Arial", Font.PLAIN, 30));
+
+        // Mengatur ukuran tinggi layar kalkulator
+        layar.setPreferredSize(new Dimension(400, 60));
 
 
         JButton tombol1 = new JButton("1");
@@ -31,27 +47,86 @@ public class Kalkulator {
         JButton tombolkali = new JButton("x");
         JButton tombolbagi = new JButton(":");
         JButton tombolsamadengan = new JButton("=");
+        JButton tombolClear = new JButton("C");
+
+        // Membuat tombol untuk menghapus satu karakter terakhir
+        JButton tombolbackspace = new JButton("⌫");
+
+        // Membuat objek Font untuk seluruh tombol
+        Font fontTombol = new Font("Arial", Font.BOLD, 20);
+
+        // Mengatur ukuran tulisan semua tombol angka
+        tombol1.setFont(fontTombol);
+        tombol2.setFont(fontTombol);
+        tombol3.setFont(fontTombol);
+        tombol4.setFont(fontTombol);
+        tombol5.setFont(fontTombol);
+        tombol6.setFont(fontTombol);
+        tombol7.setFont(fontTombol);
+        tombol8.setFont(fontTombol);
+        tombol9.setFont(fontTombol);
+        tombol0.setFont(fontTombol);
+
+        // Mengatur ukuran tulisan tombol operator
+        tomboltambah.setFont(fontTombol);
+        tombolkurang.setFont(fontTombol);
+        tombolkali.setFont(fontTombol);
+        tombolbagi.setFont(fontTombol);
+
+        // Mengatur ukuran tulisan tombol hasil dan clear
+        tombolsamadengan.setFont(fontTombol);
+        tombolClear.setFont(fontTombol);
+
+        // Mengatur warna tombol angka menjadi biru muda
+        tombol1.setBackground(new Color(220, 235, 250));
+        tombol2.setBackground(new Color(220, 235, 250));
+        tombol3.setBackground(new Color(220, 235, 250));
+        tombol4.setBackground(new Color(220, 235, 250));
+        tombol5.setBackground(new Color(220, 235, 250));
+        tombol6.setBackground(new Color(220, 235, 250));
+        tombol7.setBackground(new Color(220, 235, 250));
+        tombol8.setBackground(new Color(220, 235, 250));
+        tombol9.setBackground(new Color(220, 235, 250));
+        tombol0.setBackground(new Color(220, 235, 250));
+
+        // Mengatur warna tombol operator menjadi biru lebih gelap
+        tomboltambah.setBackground(new Color(190, 215, 240));
+        tombolkurang.setBackground(new Color(190, 215, 240));
+        tombolkali.setBackground(new Color(190, 215, 240));
+        tombolbagi.setBackground(new Color(190, 215, 240));
+
+        // Mengatur warna tombol hasil dan clear
+        tombolsamadengan.setBackground(new Color(120, 170, 220));
+        tombolClear.setBackground(new Color(230, 150, 150));
 
         jendela.setLayout(new BorderLayout());
 
         jendela.add(layar,BorderLayout.NORTH);
         jendela.add(meja, BorderLayout.CENTER);
         meja.setLayout(layout);
+
+        // Memberikan ruang kosong di tepi panel tombol
+        meja.setBorder(
+                javax.swing.BorderFactory.createEmptyBorder(5, 5, 5, 5)
+        );
+
         meja.add(tombol1);
         meja.add(tombol2);
         meja.add(tombol3);
+        meja.add(tombolClear);
         meja.add(tombol4);
         meja.add(tombol5);
         meja.add(tombol6);
+        meja.add(tomboltambah);
         meja.add(tombol7);
         meja.add(tombol8);
         meja.add(tombol9);
-        meja.add(tomboltambah);
-        meja.add(tombol0);
         meja.add(tombolkurang);
         meja.add(tombolbagi);
+        meja.add(tombol0);
         meja.add(tombolkali);
         meja.add(tombolsamadengan);
+
 
 
         tombol1.addActionListener(e ->{
@@ -101,6 +176,10 @@ public class Kalkulator {
 
         tombolbagi.addActionListener(e -> {
             layar.setText(layar.getText() + " : ");
+        });
+
+        tombolClear.addActionListener(e -> {
+            layar.setText(" ");
         });
 
         tombolsamadengan.addActionListener(e -> {
@@ -166,13 +245,13 @@ public class Kalkulator {
                 String[] bagian = ekspresi.split(":");
 
                 // Mengambil angka pertama dan mengubahnya menjadi int
-                int angkaPertama = Integer.parseInt(bagian[0].trim());
+                double angkaPertama = Double.parseDouble(bagian[0].trim());
 
                 // Mengambil angka kedua dan mengubahnya menjadi int
-                int angkaKedua = Integer.parseInt(bagian[1].trim());
+                double angkaKedua = Double.parseDouble(bagian[1].trim());
 
                 // Membagikan kedua angka
-                int hasil = angkaPertama / angkaKedua ;
+                double hasil = angkaPertama / angkaKedua ;
 
                 // Menampilkan hasil perkalian ke layar
                 layar.setText(String.valueOf(hasil));
