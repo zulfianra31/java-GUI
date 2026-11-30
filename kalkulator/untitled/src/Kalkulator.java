@@ -213,13 +213,13 @@ public class Kalkulator {
                 String[] bagian = ekspresi.split("\\+");
 
                 // Mengubah teks angka pertama menjadi tipe data int
-                int angkaPertama = Integer.parseInt(bagian[0].trim());
+                double angkaPertama = Double.parseDouble(bagian[0].trim());
 
                 // Mengubah teks angka kedua menjadi tipe data int
-                int angkaKedua = Integer.parseInt(bagian[1].trim());
+                double angkaKedua = Double.parseDouble(bagian[1].trim());
 
                 // Melakukan operasi penjumlahan
-                int hasil = angkaPertama + angkaKedua;
+                double hasil = angkaPertama + angkaKedua;
 
                 // Menampilkan hasil penjumlahan ke layar
                 layar.setText(String.valueOf(hasil));
@@ -231,13 +231,13 @@ public class Kalkulator {
                 String[] bagian = ekspresi.split("-");
 
                 // Mengubah teks angka pertama menjadi tipe data int
-                int angkaPertama = Integer.parseInt(bagian[0].trim());
+                double angkaPertama = Double.parseDouble(bagian[0].trim());
 
                 // Mengubah teks angka kedua menjadi tipe data int
-                int angkaKedua = Integer.parseInt(bagian[1].trim());
+                double angkaKedua = Double.parseDouble(bagian[1].trim());
 
                 // Melakukan operasi pengurangan
-                int hasil = angkaPertama - angkaKedua;
+                double hasil = angkaPertama - angkaKedua;
 
                 // Menampilkan hasil pengurangan ke layar
                 layar.setText(String.valueOf(hasil));
@@ -248,13 +248,13 @@ public class Kalkulator {
                 String[] bagian = ekspresi.split("x");
 
                 // Mengambil angka pertama dan mengubahnya menjadi int
-                int angkaPertama = Integer.parseInt(bagian[0].trim());
+                double angkaPertama = Double.parseDouble(bagian[0].trim());
 
                 // Mengambil angka kedua dan mengubahnya menjadi int
-                int angkaKedua = Integer.parseInt(bagian[1].trim());
+                double angkaKedua = Double.parseDouble(bagian[1].trim());
 
                 // Mengalikan kedua angka
-                int hasil = angkaPertama * angkaKedua;
+                double hasil = angkaPertama * angkaKedua;
 
                 // Menampilkan hasil perkalian ke layar
                 layar.setText(String.valueOf(hasil));
@@ -277,6 +277,38 @@ public class Kalkulator {
 
             }
         });
+
+
+        tomboldesimal.addActionListener(e -> {
+
+            // Mengambil teks yang sedang ditampilkan di layar
+            String teks = layar.getText();
+
+            // Mencari posisi operator terakhir dalam ekspresi
+            int posisiOperator = Math.max(
+                    Math.max(teks.lastIndexOf("+"), teks.lastIndexOf("-")),
+                    Math.max(teks.lastIndexOf("x"), teks.lastIndexOf(":"))
+            );
+
+            // Mengambil angka yang sedang dimasukkan
+            // yaitu bagian setelah operator terakhir
+            String angkaTerakhir = teks.substring(posisiOperator + 1);
+
+            // Memeriksa apakah angka tersebut sudah memiliki titik
+            if (!angkaTerakhir.contains(".")) {
+
+                // Jika belum ada angka, tambahkan 0.
+                if (angkaTerakhir.trim().isEmpty()) {
+                    layar.setText(teks + "0.");
+
+                    // Jika sudah ada angka, cukup tambahkan titik
+                } else {
+                    layar.setText(teks + ".");
+                }
+            }
+        });
+
+
         tombolbackspace.addActionListener(e -> {
 
             // Mengambil teks yang sedang ditampilkan di layar
