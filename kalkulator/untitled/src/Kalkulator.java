@@ -11,11 +11,13 @@ import java.awt.Color;
 import java.text.DecimalFormat;
 
 public class Kalkulator {
+    // Penanda apakah hasil perhitungan sudah ditampilkan
+    static boolean hasilDitampilkan = false;
     public static void main(String[] args){
         JFrame jendela = new JFrame();
         JPanel meja = new JPanel();
 
-        // Membuat 4 baris dan 4 kolom
+        // Membuat 5 baris dan 4 kolom
         // Memberikan jarak horizontal 5 piksel
         // Memberikan jarak vertikal 5 piksel
         GridLayout layout = new GridLayout(5, 4, 5, 5);
@@ -72,8 +74,7 @@ public class Kalkulator {
         tombol8.setFont(fontTombol);
         tombol9.setFont(fontTombol);
         tombol0.setFont(fontTombol);
-        meja.add(tombolbackspace);
-        meja.add(tombolnegatif);
+
 
         // Mengatur ukuran tulisan tombol operator
         tomboltambah.setFont(fontTombol);
@@ -151,9 +152,18 @@ public class Kalkulator {
         // Baris kelima
         meja.add(tombol0);
         meja.add(tomboldesimal);
+        meja.add(tombolnegatif);
 
 
-        tombol1.addActionListener(e ->{
+        tombol1.addActionListener(e -> {
+
+            // Memeriksa apakah hasil sebelumnya sudah ditampilkan
+            if (hasilDitampilkan) {
+                layar.setText("");
+                hasilDitampilkan = false;
+            }
+
+            // Menambahkan angka ke layar
             layar.setText(layar.getText() + tombol1.getText());
         });
         tombol2.addActionListener(e -> {
@@ -311,21 +321,25 @@ public class Kalkulator {
                 layar.setText(formatAngka.format(hasil));
 
                 // Jika tidak ada tanda tambah, periksa tanda kurang (-)
-            } else if (ekspresi.contains("-")) {
+            } else if (ekspresi.contains(" - ")) {
 
-                // Memisahkan angka berdasarkan tanda kurang
-                String[] bagian = ekspresi.split("-");
+                // Mencari posisi tanda pengurangan
+                int posisiKurang = ekspresi.indexOf(" - ");
 
-                // Mengubah teks angka pertama menjadi tipe data int
-                double angkaPertama = Double.parseDouble(bagian[0].trim());
+                // Mengambil angka pertama
+                String bagianPertama = ekspresi.substring(0, posisiKurang);
 
-                // Mengubah teks angka kedua menjadi tipe data int
-                double angkaKedua = Double.parseDouble(bagian[1].trim());
+                // Mengambil angka kedua
+                String bagianKedua = ekspresi.substring(posisiKurang + 3);
+
+                // Mengubah teks menjadi angka
+                double angkaPertama = Double.parseDouble(bagianPertama.trim());
+                double angkaKedua = Double.parseDouble(bagianKedua.trim());
 
                 // Melakukan operasi pengurangan
                 double hasil = angkaPertama - angkaKedua;
 
-                // Mengubah hasil perhitungan menjadi teks dengan format yang rapi
+                // Menampilkan hasil
                 layar.setText(formatAngka.format(hasil));
             }
             else if (ekspresi.contains("x")) {
@@ -417,6 +431,42 @@ public class Kalkulator {
                 // Menghapus satu karakter paling belakang
                 layar.setText(teks.substring(0, teks.length() - 1));
 
+            }
+        });
+
+        tombolnegatif.addActionListener(e -> {
+            String teks = layar.getText().trim();
+
+            if (!teks.isEmpty()) {
+
+                // Mencari posisi operator dengan spasi
+                int posisiTambah = teks.lastIndexOf(" + ");
+                int posisiKurang = teks.lastIndexOf(" - ");
+                int posisiKali = teks.lastIndexOf(" x ");
+                int posisiBagi = teks.lastIndexOf(" : ");
+
+                // Menentukan operator terakhir
+                int posisiOperator = Math.max(
+                        Math.max(posisiTambah, posisiKurang),
+                        Math.max(posisiKali, posisiBagi)
+                );
+
+                // Menentukan awal angka terakhir
+                int awalAngka = posisiOperator == -1
+                        ? 0 : posisiOperator + 3;
+
+                // Mengambil angka terakhir
+                String angkaTerakhir = teks.substring(awalAngka).trim();
+
+                // Mengubah tanda angka
+                if (angkaTerakhir.startsWith("-")) {
+                    angkaTerakhir = angkaTerakhir.substring(1);
+                } else {
+                    angkaTerakhir = "-" + angkaTerakhir;
+                }
+
+                // Menampilkan kembali ekspresi
+                layar.setText(teks.substring(0, awalAngka) + angkaTerakhir);
             }
         });
 
