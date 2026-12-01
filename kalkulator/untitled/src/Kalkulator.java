@@ -8,6 +8,7 @@ import javax.swing.JTextField;
 import java.awt.BorderLayout;
 import java.awt.Font;
 import java.awt.Color;
+import java.text.DecimalFormat;
 
 public class Kalkulator {
     public static void main(String[] args){
@@ -31,6 +32,8 @@ public class Kalkulator {
         // Mengatur ukuran tinggi layar kalkulator
         layar.setPreferredSize(new Dimension(400, 60));
 
+        // Membuat format angka agar hasil desimal lebih rapi
+        DecimalFormat formatAngka = new DecimalFormat("0.##########");
 
         JButton tombol1 = new JButton("1");
         JButton tombol2 = new JButton("2");
@@ -50,6 +53,7 @@ public class Kalkulator {
         JButton tombolClear = new JButton("C");
         // Membuat tombol titik untuk angka desimal
         JButton tomboldesimal = new JButton(".");
+        JButton tombolnegatif = new JButton("+/-");
 
         // Membuat tombol untuk menghapus satu karakter terakhir
         JButton tombolbackspace = new JButton("⌫");
@@ -69,6 +73,7 @@ public class Kalkulator {
         tombol9.setFont(fontTombol);
         tombol0.setFont(fontTombol);
         meja.add(tombolbackspace);
+        meja.add(tombolnegatif);
 
         // Mengatur ukuran tulisan tombol operator
         tomboltambah.setFont(fontTombol);
@@ -181,20 +186,86 @@ public class Kalkulator {
         });
 
         tomboltambah.addActionListener(e -> {
-            layar.setText(layar.getText() + " + ");
+
+
+            // Mengambil teks pada layar dan membuang spasi di tepinya
+            String teks = layar.getText().trim();
+
+            // Memeriksa apakah layar sudah berisi angka
+            if (!teks.isEmpty()) {
+
+                // Memeriksa apakah karakter terakhir merupakan operator
+                if (!teks.endsWith("+") &&
+                        !teks.endsWith("-") &&
+                        !teks.endsWith("x") &&
+                        !teks.endsWith(":")) {
+
+                    // Jika aman, tambahkan operator +
+                    layar.setText(teks + " + ");
+                }
+            }
         });
 
         tombolkurang.addActionListener(e -> {
-            layar.setText(layar.getText() + " - ");
+
+
+            // Mengambil teks pada layar dan membuang spasi di tepinya
+            String teks = layar.getText().trim();
+
+            // Memeriksa apakah layar sudah berisi angka
+            if (!teks.isEmpty()) {
+
+                // Memeriksa apakah karakter terakhir merupakan operator
+                if (!teks.endsWith("-") &&
+                        !teks.endsWith("+") &&
+                        !teks.endsWith("x") &&
+                        !teks.endsWith(":")) {
+
+                    // Jika aman, tambahkan operator +
+                    layar.setText(teks + " - ");
+                }
+            }
         });
 
         tombolkali.addActionListener(e -> {
-            //mengambil text yang ada di layar kemudian menambahkan tanda perkalian
-            layar.setText(layar.getText() + " x ");
+
+            // Mengambil teks pada layar dan membuang spasi di tepinya
+            String teks = layar.getText().trim();
+
+            // Memeriksa apakah layar sudah berisi angka
+            if (!teks.isEmpty()) {
+
+                // Memeriksa apakah karakter terakhir merupakan operator
+                if (!teks.endsWith("x") &&
+                        !teks.endsWith("-") &&
+                        !teks.endsWith("+") &&
+                        !teks.endsWith(":")) {
+
+                    // Jika aman, tambahkan operator +
+                    layar.setText(teks + " x ");
+                }
+            }
         });
 
         tombolbagi.addActionListener(e -> {
-            layar.setText(layar.getText() + " : ");
+
+
+            // Mengambil teks pada layar dan membuang spasi di tepinya
+            String teks = layar.getText().trim();
+
+            // Memeriksa apakah layar sudah berisi angka
+            if (!teks.isEmpty()) {
+
+                // Memeriksa apakah karakter terakhir merupakan operator
+                if (!teks.endsWith(":") &&
+                        !teks.endsWith("-") &&
+                        !teks.endsWith("x") &&
+                        !teks.endsWith("+")) {
+
+                    // Jika aman, tambahkan operator +
+                    layar.setText(teks + " : ");
+                }
+            }
         });
 
         tombolClear.addActionListener(e -> {
@@ -203,8 +274,23 @@ public class Kalkulator {
 
         tombolsamadengan.addActionListener(e -> {
 
-            // Mengambil seluruh teks yang ada di layar kalkulator
-            String ekspresi = layar.getText();
+            // Mengambil ekspresi yang sedang ditampilkan
+            String ekspresi = layar.getText().trim();
+
+            // Memeriksa apakah layar kosong
+            if (ekspresi.isEmpty()) {
+                return;
+            }
+
+            // Memeriksa apakah ekspresi berakhir dengan operator
+            if (ekspresi.endsWith("+") ||
+                    ekspresi.endsWith("-") ||
+                    ekspresi.endsWith("x") ||
+                    ekspresi.endsWith(":")) {
+
+                // Jika belum lengkap, jangan lakukan perhitungan
+                return;
+            }
 
             // Memeriksa apakah ekspresi mengandung tanda tambah (+)
             if (ekspresi.contains("+")) {
@@ -221,8 +307,8 @@ public class Kalkulator {
                 // Melakukan operasi penjumlahan
                 double hasil = angkaPertama + angkaKedua;
 
-                // Menampilkan hasil penjumlahan ke layar
-                layar.setText(String.valueOf(hasil));
+                // Mengubah hasil perhitungan menjadi teks dengan format yang rapi
+                layar.setText(formatAngka.format(hasil));
 
                 // Jika tidak ada tanda tambah, periksa tanda kurang (-)
             } else if (ekspresi.contains("-")) {
@@ -239,8 +325,8 @@ public class Kalkulator {
                 // Melakukan operasi pengurangan
                 double hasil = angkaPertama - angkaKedua;
 
-                // Menampilkan hasil pengurangan ke layar
-                layar.setText(String.valueOf(hasil));
+                // Mengubah hasil perhitungan menjadi teks dengan format yang rapi
+                layar.setText(formatAngka.format(hasil));
             }
             else if (ekspresi.contains("x")) {
 
@@ -256,8 +342,9 @@ public class Kalkulator {
                 // Mengalikan kedua angka
                 double hasil = angkaPertama * angkaKedua;
 
-                // Menampilkan hasil perkalian ke layar
-                layar.setText(String.valueOf(hasil));
+                // Mengubah hasil perhitungan menjadi teks dengan format yang rapi
+                layar.setText(formatAngka.format(hasil));
+
             } else if (ekspresi.contains(":")) {
 
                 // Memisahkan angka berdasarkan tanda :
@@ -269,11 +356,21 @@ public class Kalkulator {
                 // Mengambil angka kedua dan mengubahnya menjadi int
                 double angkaKedua = Double.parseDouble(bagian[1].trim());
 
-                // Membagikan kedua angka
-                double hasil = angkaPertama / angkaKedua ;
+                // Memeriksa apakah angka kedua adalah nol
+                if (angkaKedua == 0) {
 
-                // Menampilkan hasil perkalian ke layar
-                layar.setText(String.valueOf(hasil));
+                    // Menampilkan pesan jika pembagian dengan nol dilakukan
+                    layar.setText("Tidak bisa dibagi 0");
+
+                } else {
+
+                    // Melakukan operasi pembagian
+                    double hasil = angkaPertama / angkaKedua;
+
+                    // Mengubah hasil perhitungan menjadi teks dengan format yang rapi
+                    layar.setText(formatAngka.format(hasil));
+                }
+
 
             }
         });
