@@ -166,32 +166,94 @@ public class Kalkulator {
             // Menambahkan angka ke layar
             layar.setText(layar.getText() + tombol1.getText());
         });
+
         tombol2.addActionListener(e -> {
+
+            if (hasilDitampilkan) {
+                layar.setText("");
+                hasilDitampilkan = false;
+            }
+
             layar.setText(layar.getText() + tombol2.getText());
         });
+
         tombol3.addActionListener(e -> {
+
+            if (hasilDitampilkan) {
+                layar.setText("");
+                hasilDitampilkan = false;
+            }
+
             layar.setText(layar.getText() + tombol3.getText());
         });
+
         tombol4.addActionListener(e -> {
+
+            if (hasilDitampilkan) {
+                layar.setText("");
+                hasilDitampilkan = false;
+            }
+
             layar.setText(layar.getText() + tombol4.getText());
         });
+
         tombol5.addActionListener(e -> {
+
+            if (hasilDitampilkan) {
+                layar.setText("");
+                hasilDitampilkan = false;
+            }
+
             layar.setText(layar.getText() + tombol5.getText());
         });
+
         tombol6.addActionListener(e -> {
+
+            if (hasilDitampilkan) {
+                layar.setText("");
+                hasilDitampilkan = false;
+            }
+
             layar.setText(layar.getText() + tombol6.getText());
         });
+
         tombol7.addActionListener(e -> {
+
+            if (hasilDitampilkan) {
+                layar.setText("");
+                hasilDitampilkan = false;
+            }
+
             layar.setText(layar.getText() + tombol7.getText());
         });
+
         tombol8.addActionListener(e -> {
+
+            if (hasilDitampilkan) {
+                layar.setText("");
+                hasilDitampilkan = false;
+            }
+
             layar.setText(layar.getText() + tombol8.getText());
         });
+
         tombol9.addActionListener(e -> {
+
+            if (hasilDitampilkan) {
+                layar.setText("");
+                hasilDitampilkan = false;
+            }
+
             layar.setText(layar.getText() + tombol9.getText());
         });
 
         tombol0.addActionListener(e -> {
+
+            if (hasilDitampilkan) {
+                layar.setText("");
+                hasilDitampilkan = false;
+            }
+
             layar.setText(layar.getText() + tombol0.getText());
         });
 
@@ -211,6 +273,7 @@ public class Kalkulator {
                         !teks.endsWith(":")) {
 
                     // Jika aman, tambahkan operator +
+                    hasilDitampilkan = false;
                     layar.setText(teks + " + ");
                 }
             }
@@ -232,6 +295,7 @@ public class Kalkulator {
                         !teks.endsWith(":")) {
 
                     // Jika aman, tambahkan operator +
+                    hasilDitampilkan = false;
                     layar.setText(teks + " - ");
                 }
             }
@@ -252,6 +316,7 @@ public class Kalkulator {
                         !teks.endsWith(":")) {
 
                     // Jika aman, tambahkan operator +
+                    hasilDitampilkan = false;
                     layar.setText(teks + " x ");
                 }
             }
@@ -273,13 +338,16 @@ public class Kalkulator {
                         !teks.endsWith("+")) {
 
                     // Jika aman, tambahkan operator +
+                    hasilDitampilkan = false;
                     layar.setText(teks + " : ");
                 }
             }
         });
 
         tombolClear.addActionListener(e -> {
-            layar.setText(" ");
+            layar.setText("");
+
+            hasilDitampilkan = false;
         });
 
         tombolsamadengan.addActionListener(e -> {
@@ -320,6 +388,8 @@ public class Kalkulator {
                 // Mengubah hasil perhitungan menjadi teks dengan format yang rapi
                 layar.setText(formatAngka.format(hasil));
 
+                hasilDitampilkan = true;
+
                 // Jika tidak ada tanda tambah, periksa tanda kurang (-)
             } else if (ekspresi.contains(" - ")) {
 
@@ -341,6 +411,8 @@ public class Kalkulator {
 
                 // Menampilkan hasil
                 layar.setText(formatAngka.format(hasil));
+
+                hasilDitampilkan = true;
             }
             else if (ekspresi.contains("x")) {
 
@@ -358,6 +430,8 @@ public class Kalkulator {
 
                 // Mengubah hasil perhitungan menjadi teks dengan format yang rapi
                 layar.setText(formatAngka.format(hasil));
+
+                hasilDitampilkan = true;
 
             } else if (ekspresi.contains(":")) {
 
@@ -383,6 +457,8 @@ public class Kalkulator {
 
                     // Mengubah hasil perhitungan menjadi teks dengan format yang rapi
                     layar.setText(formatAngka.format(hasil));
+
+                    hasilDitampilkan = true;
                 }
 
 
@@ -394,6 +470,12 @@ public class Kalkulator {
 
             // Mengambil teks yang sedang ditampilkan di layar
             String teks = layar.getText();
+
+            if (hasilDitampilkan) {
+                layar.setText("0.");
+                hasilDitampilkan = false;
+                return;
+            }
 
             // Mencari posisi operator terakhir dalam ekspresi
             int posisiOperator = Math.max(
@@ -424,6 +506,8 @@ public class Kalkulator {
 
             // Mengambil teks yang sedang ditampilkan di layar
             String teks = layar.getText();
+
+
 
             // Memeriksa apakah layar tidak kosong
             if (!teks.isEmpty()) {
