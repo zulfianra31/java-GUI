@@ -58,7 +58,7 @@ public class Kalkulator {
         JButton tombolnegatif = new JButton("+/-");
 
         // Membuat tombol untuk menghapus satu karakter terakhir
-        JButton tombolbackspace = new JButton("⌫");
+        JButton tombolbackspace = new JButton("←");
 
         // Membuat objek Font untuk seluruh tombol
         Font fontTombol = new Font("Arial", Font.BOLD, 20);
@@ -88,6 +88,9 @@ public class Kalkulator {
 
         // Mengatur ukuran tulisan tombol desimal
         tomboldesimal.setFont(fontTombol);
+
+        tombolbackspace.setFont(fontTombol);
+        tombolnegatif.setFont(fontTombol);
 
         // Mengatur warna tombol angka menjadi biru muda
         tombol1.setBackground(new Color(220, 235, 250));
@@ -512,6 +515,8 @@ public class Kalkulator {
             // Memeriksa apakah layar tidak kosong
             if (!teks.isEmpty()) {
 
+                hasilDitampilkan = false;
+
                 // Menghapus satu karakter paling belakang
                 layar.setText(teks.substring(0, teks.length() - 1));
 
@@ -554,9 +559,11 @@ public class Kalkulator {
             }
         });
 
+        jendela.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 
         jendela.setSize(400,500);
 
+        jendela.setLocationRelativeTo(null);
 
         jendela.setVisible(true);
 
