@@ -5,6 +5,7 @@ import java.awt.FlowLayout;
 import javax.swing.JTextField;
 import javax.swing.JCheckBox;
 import java.util.ArrayList;
+import javax.swing.JList;
 
 public class ToDoList {
     public static void main(String[] args) {
@@ -16,6 +17,10 @@ public class ToDoList {
 
         ArrayList<String> daftarTugas = new ArrayList<>();
 
+        daftarTugas.add("Belajar Java");
+        daftarTugas.add("Mengerjakan tugas");
+        daftarTugas.add("Membaca materi");
+
 
         jendela.setSize(400,500);
         jendela.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -26,6 +31,8 @@ public class ToDoList {
         jendela.add(layar);
         layar.add(inputTugas);
         layar.add(tombol);
+
+
 
         jendela.setVisible(true);
     }
