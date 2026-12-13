@@ -3,9 +3,9 @@ import javax.swing.JPanel;
 import javax.swing.JButton;
 import java.awt.FlowLayout;
 import javax.swing.JTextField;
-import javax.swing.JCheckBox;
 import java.util.ArrayList;
 import javax.swing.JList;
+import javax.swing.DefaultListModel;
 
 public class ToDoList {
     public static void main(String[] args) {
@@ -21,6 +21,8 @@ public class ToDoList {
         daftarTugas.add("Mengerjakan tugas");
         daftarTugas.add("Membaca materi");
 
+        JList<String> daftarTampilan = new JList<>();
+        DefaultListModel<String> modelDaftar = new DefaultListModel<>();
 
         jendela.setSize(400,500);
         jendela.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -31,6 +33,7 @@ public class ToDoList {
         jendela.add(layar);
         layar.add(inputTugas);
         layar.add(tombol);
+        daftarTampilan.setModel(modelDaftar);
 
 
 
