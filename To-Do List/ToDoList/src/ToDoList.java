@@ -24,6 +24,10 @@ public class ToDoList {
         JList<String> daftarTampilan = new JList<>();
         DefaultListModel<String> modelDaftar = new DefaultListModel<>();
 
+        for (String tugas : daftarTugas) {
+            modelDaftar.addElement(tugas);
+        }
+
         jendela.setSize(400,500);
         jendela.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         jendela.setLocationRelativeTo(null);
@@ -33,9 +37,9 @@ public class ToDoList {
         jendela.add(layar);
         layar.add(inputTugas);
         layar.add(tombol);
+        layar.add(daftarTampilan);
         daftarTampilan.setModel(modelDaftar);
-
-
+        
 
         jendela.setVisible(true);
     }
