@@ -15,6 +15,8 @@ public class ToDoList {
         JButton tombol = new JButton("Tambah");
         JTextField inputTugas = new JTextField(15);
 
+
+
         ArrayList<String> daftarTugas = new ArrayList<>();
 
         daftarTugas.add("Belajar Java");
@@ -39,8 +41,20 @@ public class ToDoList {
         layar.add(tombol);
         layar.add(daftarTampilan);
         daftarTampilan.setModel(modelDaftar);
-        
+
+        tombol.addActionListener(e -> {
+            String tugasBaru = inputTugas.getText().trim();
+
+            if(!tugasBaru.isEmpty()){
+                daftarTugas.add(tugasBaru);
+                modelDaftar.addElement(tugasBaru);
+
+                inputTugas.setText("");
+            }
+        });
 
         jendela.setVisible(true);
+
+
     }
 }
