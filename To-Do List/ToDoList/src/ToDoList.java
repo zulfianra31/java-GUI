@@ -13,6 +13,8 @@ public class ToDoList {
         JFrame jendela = new JFrame("To-Do List");
         JPanel layar = new JPanel();
         JButton tombol = new JButton("Tambah");
+        JButton tombolHapus = new JButton("Hapus");
+        JButton tombolStatus = new JButton("Selesai / Batal");
         JTextField inputTugas = new JTextField(15);
 
 
@@ -39,9 +41,38 @@ public class ToDoList {
         jendela.add(layar);
         layar.add(inputTugas);
         layar.add(tombol);
+        layar.add(tombolHapus);
         layar.add(daftarTampilan);
+        layar.add(tombolStatus);
         daftarTampilan.setModel(modelDaftar);
 
+        tombolHapus.addActionListener(e -> {
+            int indeksDipilih = daftarTampilan.getSelectedIndex();
+
+            if (indeksDipilih != -1) {
+                daftarTugas.remove(indeksDipilih);
+                modelDaftar.remove(indeksDipilih);
+            }
+        });
+
+        tombolStatus.addActionListener(e -> {
+            int indeksDipilih = daftarTampilan.getSelectedIndex();
+
+            if (indeksDipilih != -1) {
+                String tugasDipilih = daftarTugas.get(indeksDipilih);
+                String tugasBaru;
+
+                if (tugasDipilih.startsWith("✓ ")) {
+                    tugasBaru = tugasDipilih.substring(2);
+                } else {
+                    tugasBaru = "✓ " + tugasDipilih;
+                }
+
+                daftarTugas.set(indeksDipilih, tugasBaru);
+                modelDaftar.setElementAt(tugasBaru, indeksDipilih);
+            }
+        });
+        
         tombol.addActionListener(e -> {
             String tugasBaru = inputTugas.getText().trim();
 
