@@ -6,6 +6,13 @@ import javax.swing.JTextField;
 import java.util.ArrayList;
 import javax.swing.JList;
 import javax.swing.DefaultListModel;
+import java.awt.BorderLayout;
+import javax.swing.JScrollPane;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.io.IOException;
+import javax.swing.JOptionPane;
 
 public class ToDoList {
     public static void main(String[] args) {
@@ -18,33 +25,59 @@ public class ToDoList {
         JTextField inputTugas = new JTextField(15);
 
 
-
         ArrayList<String> daftarTugas = new ArrayList<>();
 
-        daftarTugas.add("Belajar Java");
-        daftarTugas.add("Mengerjakan tugas");
-        daftarTugas.add("Membaca materi");
+        Path lokasiFile = Paths.get("daftar-tugas.txt");
+
+        try {
+            if (Files.exists(lokasiFile)) {
+                daftarTugas.addAll(Files.readAllLines(lokasiFile));
+            } else {
+                daftarTugas.add("Belajar Java");
+                daftarTugas.add("Mengerjakan tugas");
+                daftarTugas.add("Membaca materi");
+
+                Files.write(lokasiFile, daftarTugas);
+            }
+        } catch (IOException e) {
+            JOptionPane.showMessageDialog(jendela,
+                    "Gagal memuat tugas: " + e.getMessage());
+        }
 
         JList<String> daftarTampilan = new JList<>();
         DefaultListModel<String> modelDaftar = new DefaultListModel<>();
+
+        JPanel panelInput = new JPanel(new FlowLayout(FlowLayout.LEFT));
+        JPanel panelAksi = new JPanel(new FlowLayout(FlowLayout.RIGHT));
+
+        JScrollPane scrollDaftar = new JScrollPane(daftarTampilan);
 
         for (String tugas : daftarTugas) {
             modelDaftar.addElement(tugas);
         }
 
-        jendela.setSize(400,500);
+//        jendela.setSize(400,500);
+//        jendela.setLocationRelativeTo(null);
         jendela.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        jendela.setLocationRelativeTo(null);
+        layar.setLayout(new BorderLayout(10, 10));
 
-        layar.setLayout(new FlowLayout());
+        daftarTampilan.setModel(modelDaftar);
+        daftarTampilan.setVisibleRowCount(8);
+
+        panelInput.add(inputTugas);
+        panelInput.add(tombol);
+
+        panelAksi.add(tombolHapus);
+        panelAksi.add(tombolStatus);
+
+        layar.add(panelInput, BorderLayout.NORTH);
+        layar.add(scrollDaftar, BorderLayout.CENTER);
+        layar.add(panelAksi, BorderLayout.SOUTH);
 
         jendela.add(layar);
-        layar.add(inputTugas);
-        layar.add(tombol);
-        layar.add(tombolHapus);
-        layar.add(daftarTampilan);
-        layar.add(tombolStatus);
-        daftarTampilan.setModel(modelDaftar);
+
+        jendela.setSize(500,500);
+        jendela.setLocationRelativeTo(null);
 
         tombolHapus.addActionListener(e -> {
             int indeksDipilih = daftarTampilan.getSelectedIndex();
@@ -52,6 +85,8 @@ public class ToDoList {
             if (indeksDipilih != -1) {
                 daftarTugas.remove(indeksDipilih);
                 modelDaftar.remove(indeksDipilih);
+
+                simpanTugas(daftarTugas, lokasiFile, jendela);
             }
         });
 
@@ -70,15 +105,19 @@ public class ToDoList {
 
                 daftarTugas.set(indeksDipilih, tugasBaru);
                 modelDaftar.setElementAt(tugasBaru, indeksDipilih);
+
+                simpanTugas(daftarTugas, lokasiFile, jendela);
             }
         });
-        
+
         tombol.addActionListener(e -> {
             String tugasBaru = inputTugas.getText().trim();
 
             if(!tugasBaru.isEmpty()){
                 daftarTugas.add(tugasBaru);
                 modelDaftar.addElement(tugasBaru);
+
+                simpanTugas(daftarTugas, lokasiFile, jendela);
 
                 inputTugas.setText("");
             }
@@ -87,5 +126,15 @@ public class ToDoList {
         jendela.setVisible(true);
 
 
+    }
+    private static void simpanTugas(ArrayList<String> daftarTugas,
+                                    Path lokasiFile,
+                                    JFrame jendela) {
+        try {
+            Files.write(lokasiFile, daftarTugas);
+        } catch (IOException e) {
+            JOptionPane.showMessageDialog(jendela,
+                    "Gagal menyimpan tugas: " + e.getMessage());
+        }
     }
 }

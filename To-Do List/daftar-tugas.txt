@@ -1,0 +1,4 @@
+✓ Belajar Java
+✓ Mengerjakan tugas
+✓ Membaca materi
+Belajar Python
