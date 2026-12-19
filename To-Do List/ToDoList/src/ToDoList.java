@@ -22,6 +22,7 @@ public class ToDoList {
         JButton tombol = new JButton("Tambah");
         JButton tombolHapus = new JButton("Hapus");
         JButton tombolStatus = new JButton("Selesai / Batal");
+        JButton tombolEdit = new JButton("Edit");
         JTextField inputTugas = new JTextField(15);
 
 
@@ -67,6 +68,7 @@ public class ToDoList {
         panelInput.add(inputTugas);
         panelInput.add(tombol);
 
+        panelAksi.add(tombolEdit);
         panelAksi.add(tombolHapus);
         panelAksi.add(tombolStatus);
 
@@ -83,10 +85,19 @@ public class ToDoList {
             int indeksDipilih = daftarTampilan.getSelectedIndex();
 
             if (indeksDipilih != -1) {
-                daftarTugas.remove(indeksDipilih);
-                modelDaftar.remove(indeksDipilih);
+                int konfirmasi = JOptionPane.showConfirmDialog(
+                        jendela,
+                        "Apakah kamu yakin ingin menghapus tugas ini?",
+                        "Konfirmasi Hapus",
+                        JOptionPane.YES_NO_OPTION
+                );
 
-                simpanTugas(daftarTugas, lokasiFile, jendela);
+                if (konfirmasi == JOptionPane.YES_OPTION) {
+                    daftarTugas.remove(indeksDipilih);
+                    modelDaftar.remove(indeksDipilih);
+
+                    simpanTugas(daftarTugas, lokasiFile, jendela);
+                }
             }
         });
 
@@ -120,6 +131,49 @@ public class ToDoList {
                 simpanTugas(daftarTugas, lokasiFile, jendela);
 
                 inputTugas.setText("");
+            }
+        });
+
+        inputTugas.addActionListener(e -> tombol.doClick());
+
+        tombolEdit.addActionListener(e -> {
+            int indeksDipilih = daftarTampilan.getSelectedIndex();
+
+            if (indeksDipilih != -1) {
+                String tugasLama = daftarTugas.get(indeksDipilih);
+
+                boolean sudahSelesai = tugasLama.startsWith("✓ ");
+                String teksAwal = tugasLama;
+
+                if (sudahSelesai) {
+                    teksAwal = tugasLama.substring(2);
+                }
+
+                String teksBaru = JOptionPane.showInputDialog(
+                        jendela,
+                        "Masukkan nama tugas baru:",
+                        teksAwal
+                );
+
+                if (teksBaru != null) {
+                    teksBaru = teksBaru.trim();
+
+                    if (!teksBaru.isEmpty()) {
+                        if (sudahSelesai) {
+                            teksBaru = "✓ " + teksBaru;
+                        }
+
+                        daftarTugas.set(indeksDipilih, teksBaru);
+                        modelDaftar.setElementAt(teksBaru, indeksDipilih);
+
+                        simpanTugas(daftarTugas, lokasiFile, jendela);
+                    }
+                }
+            } else {
+                JOptionPane.showMessageDialog(
+                        jendela,
+                        "Pilih tugas yang ingin diedit terlebih dahulu."
+                );
             }
         });
 

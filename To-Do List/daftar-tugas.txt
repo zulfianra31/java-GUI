@@ -2,3 +2,4 @@
 ✓ Mengerjakan tugas
 ✓ Membaca materi
 Belajar Python
+Baca Soal lama
