@@ -11,3 +11,4 @@
 
 # Management Kontak
 
+<img width="865" height="542" alt="Screenshot 2026-12-20 014542" src="https://github.com/user-attachments/assets/db91e80e-c9d1-412b-8367-3d8a6d6e14c1" />
