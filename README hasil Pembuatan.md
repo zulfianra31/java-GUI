@@ -5,5 +5,9 @@
 
 # TO-DO-LIST
 
-<img width="616" height="627" alt="image" src="https://github.com/user-attachments/assets/b84cc9ce-e6b4-44d0-8d8d-fffeefde77e0" />
+
+<img width="605" height="612" alt="Screenshot 2026-12-19 165515" src="https://github.com/user-attachments/assets/1e4f306a-4401-436c-a7e5-805bee8abd07" />
+
+
+# Management Kontak
 
